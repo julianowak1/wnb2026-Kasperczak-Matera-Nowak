@@ -44,6 +44,27 @@ snakemake --cores 4
 | Wynik końcowy | dp uzupełnienia |
 
 # 6. Wyniki walidacji 
+# Kontrole podstawowe
+* Liczba wierszy nagłówkowych: 4
+* Liczba wariantów: 1543
+* Unikalna liczba kolumn: 103
+* Liczba powtórzonych markerów (ID): 0
+
+# Kontrola narzędziem `bcftools`
+* `bcftools view final.vcf > /dev/null`: plik poprawny formalnie
+* `number of samples`: 94
+* `number of records / number of SNPs`: 1543
+* `no-ALTs / MNPs / indels / others / multiallelic sites`: 0
+* `Ts/Tv`: 1.70
+
+# Kontrola spójności z genomem
+* `genom = DArT REF`: 367
+* `genom = DArT ALT`: 338
+* `poza {REF,ALT}`: 838 (54.3%)
+* `spójnych (REF lub ALT)`: 45.7%
+
+Wniosek: Udział poza {REF, ALT} wynosi 54.3% (838 wierszy), co według kryteriów kontroli sugeruje możliwy błąd pozycji lub korekty nici minus / różnice w danych i wymaga weryfikacji.
+
 
 # 7. Opis rozszerzenie - do uzupełbnienia
 
