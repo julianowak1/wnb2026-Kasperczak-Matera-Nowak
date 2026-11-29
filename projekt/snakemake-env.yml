@@ -1,0 +1,8 @@
+name: snakemake-env
+channels:
+  - conda-forge
+  - bioconda
+  - defaults
+dependencies:
+  - snakemake-minimal
+  - graphviz
