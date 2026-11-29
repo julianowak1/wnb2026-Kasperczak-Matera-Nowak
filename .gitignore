@@ -1,0 +1,12 @@
+**/results/
+projekt/results/
+projekt/logs/
+**/02_blast/db/
+*.nhr
+*.nin
+*.nsq
+*.nog
+*.nsd
+*.nsi
+*/data/*
+*/.snakemake/
