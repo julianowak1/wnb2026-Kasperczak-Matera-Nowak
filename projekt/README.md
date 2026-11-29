@@ -21,7 +21,7 @@ gunzip -c GCA_001865875.1*_genomic.fna.gz > data/ref/genome.fa
 Szacowany łączny czas wykonania potoku ok. 5–15 minut.
 
 ```bash
-git clone 
+git clone https://github.com/julianowak1/wnb2026-Kasperczak-Matera-Nowak
 cd wnb2026-Kasperczak-Matera-Nowak/projekt
 # umieść plik DArT_SNP.csv w data/dart/DArT_SNP.csv oraz przygotuj data/ref/genome.fa 
 conda activate snakemake-env
