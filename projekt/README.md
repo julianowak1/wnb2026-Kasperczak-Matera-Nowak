@@ -69,7 +69,13 @@ Wniosek: Udział poza {REF, ALT} wynosi 54.3% (838 wierszy), co według kryteri�
 # 7. Opis rozszerzenie - do uzupełbnienia
 
 # 8. Decyzje analityczne
+## 8. Decyzje analityczne
+
+Progi dopasowań: W `config/config.yaml` przyjęto `blast_evalue: 1e-10`, minimalną tożsamość `min_pident: 96.0` oraz minimalną długość dopasowania `min_aln_len: 68` dla sond DArT, aby odrzucać słabe i niepełne trafienia i zostawić te bardzo pewne.
+Wielokrotne mapowania i wybór trafień: W konfiguracji ustawiono `blast_max_target_seqs: 1`, co pozwala przypisać każdemu markerowi pojedyncze, najbardziej wiarygodne dopasowanie zamiast powielać ten sam rekord w wielu miejscach, przy jednoczesnej świadomości ryzyka w regionach powtarzalnych.
+Sekwencje referencyjne i współrzędne: Mapowanie sond wykonywane jest na `data/ref/genome.fa` (`sseqid`, `sstart`, `send`), a następnie łączone z danymi o SNP i macierzą genotypową DArT (zgodnie z układem kolumn i wierszy z `config/config.yaml`) w kolejnych krokach (`etap3` oraz `etap4` w `scripts/etap4.py`), z uwzględnieniem orientacji nici przy przypisywaniu pozycji i alleli.
+
 
 # 9. Podział pracy
-Julia Nowak - etapy 1-6 
+Julia Nowak - etapy 3-6 
 Daria Kasperczak-Matera - etapy 7-8 + rozszerzenie
