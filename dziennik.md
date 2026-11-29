@@ -3,3 +3,8 @@ Konfiguracja środowiska Mamba (bioinfo_base) na serwerze WCSS, uruchomienie ses
 Dołączyłam do repozytorium, utworzyłam swojego branch, a w nim swój dziennik oraz blok1. Wysłałam oraz zaakceptowałam pull request
 W bloku 1 utworzyliśmy repozytorium, a następnie stworzyliśmy strukturę katalogów. Stworzyliśmy swoje gałęzie i wysłaliśmy Pull Request.
 W bloku 2 utworzyliśmy połączenie z serwerem obliczeniowynm oraz środowisko conda, a także wycięliśmy z pliku identyfikatory i sekwencje, tworząc nowy plik. Wyeksportowaliśmy również konfigurację środowiska.
+
+## Blok 4 — Kasperczak / Matera
+- Utworzono katalog roboczy `blok4/` na serwerze wraz z dowiązaniami symbolicznymi `results` i `data` oraz środowiskiem `vcf-env` (`gawk`, `samtools`, `bcftools`, `htslib`).
+- Przekształcono wyniki mapowania BLAST i macierz obecności alleli DArT do posortowanego pliku `final.vcf` (VCFv4.2, 1543 warianty SNP, 94 próbki) oraz skompresowano go przy użyciu `bgzip` do `final.vcf.gz`.
+- Przeprowadzono formalną walidację przy pomocy `bcftools view` i `bcftools stats` (Ts/Tv = 1.70), sprawdzono spójność alleli z genomem referencyjnym (`samtools faidx`) oraz wykonano ćwiczenia 4.1–4.4, dokumentując wyniki w `blok4/walidacja.md` i skrypcie odtwarzającym `blok4/do_vcf.sh`.
