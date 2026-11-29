@@ -1,4 +1,38 @@
-# tabela liczb etapy 3-6
+# 1. Opis zadania
+W projekcie przetwarzamy dane genotypowe z DArT oraz wyniki dopasowania sekwencji do genomu referencyjnego. Najpierw wybieramy najlepsze dopasowania markerów do genomu, wyznaczamy dokładną pozycję SNP i poprawiamy zapis alleli dla nici odwrotnej, a następnie zamieniamy genotypy na standardowy zapis VCF. Całość jest spięta w potok Snakemake, którego końcowym celem jest wygenerowanie pliku VCF.
+ # 2. Dane wejściowe
+ Plik DArT: `data/dart/DArT_SNP.csv`
+ Numer złożenia genomu: GCA_001865875.1
+ Polecenia pobrania: 1. Utworzenie i aktywacja środowiska z narzędziami Entrez Direct oraz pobranie archiwum genomu z NCBI na podstawie numeru z pliku `bio_ids.txt`:
+ ```bash
+```bash
+mkdir -p data/dart data/ref
+mamba env create -f edirect-env.yml
+mamba activate edirect-env
+
+esearch -db assembly -query GCA_001865875.1 < /dev/null \
+  | efetch -format docsum \
+  | xtract -pattern DocumentSummary -element FtpPath_GenBank \
+  | xargs -n 1 sh -c 'wget "$0"/*_genomic.fna.gz'
+
+gunzip -c GCA_001865875.1*_genomic.fna.gz > data/ref/genome.fa
+```
+# 3. Instrukcja uruchomienia
+Szacowany łączny czas wykonania potoku ok. 5–15 minut.
+
+```bash
+git clone https://github.com/julianowak1/wnb2026-Kasperczak-Matera-Nowak
+cd wnb2026-Kasperczak-Matera-Nowak/projekt
+# umieść plik DArT_SNP.csv w data/dart/DArT_SNP.csv oraz przygotuj data/ref/genome.fa 
+conda activate snakemake-env
+snakemake -n
+snakemake --cores 4
+```
+
+# 4. 
+
+# 5. 
+# tabela liczb 
 
 | Etap / metryka | Wartość |
 | :--- | :---: |
@@ -7,3 +41,35 @@
 | Tabela genotypów po konwersji DArT (`etap4.tsv`) | 1548 wierszy danych (1549 linii z nagłówkiem) |
 | Orientacja nici `+` (`etap3.tsv`) | 810 |
 | Orientacja nici `-` (`etap3.tsv`) | 733 |
+| Wynik końcowy | dp uzupełnienia |
+
+# 6. Wyniki walidacji 
+# Kontrole podstawowe
+* Liczba wierszy nagłówkowych: 4
+* Liczba wariantów: 1543
+* Unikalna liczba kolumn: 103
+* Liczba powtórzonych markerów (ID): 0
+
+# Kontrola narzędziem `bcftools`
+* `bcftools view final.vcf > /dev/null`: plik poprawny formalnie
+* `number of samples`: 94
+* `number of records / number of SNPs`: 1543
+* `no-ALTs / MNPs / indels / others / multiallelic sites`: 0
+* `Ts/Tv`: 1.70
+
+# Kontrola spójności z genomem
+* `genom = DArT REF`: 367
+* `genom = DArT ALT`: 338
+* `poza {REF,ALT}`: 838 (54.3%)
+* `spójnych (REF lub ALT)`: 45.7%
+
+Wniosek: Udział poza {REF, ALT} wynosi 54.3% (838 wierszy), co według kryteriów kontroli sugeruje możliwy błąd pozycji lub korekty nici minus / różnice w danych i wymaga weryfikacji.
+
+
+# 7. Opis rozszerzenie - do uzupełbnienia
+
+# 8. Decyzje analityczne
+
+# 9. Podział pracy
+Julia Nowak - etapy 1-6 
+Daria Kasperczak-Matera - etapy 7-8 + rozszerzenie
