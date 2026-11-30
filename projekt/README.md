@@ -69,7 +69,7 @@ Wniosek: Udział poza {REF, ALT} wynosi 54.3% (838 wierszy), co według kryteri�
 # 7. Opis rozszerzenie - do uzupełbnienia
 
 # 8. Decyzje analityczne
-## 8. Decyzje analityczne
+### 8. Decyzje analityczne
 
 Progi dopasowań: W `config/config.yaml` przyjęto `blast_evalue: 1e-10`, minimalną tożsamość `min_pident: 96.0` oraz minimalną długość dopasowania `min_aln_len: 68` dla sond DArT, aby odrzucać słabe i niepełne trafienia i zostawić te bardzo pewne.
 Wielokrotne mapowania i wybór trafień: W konfiguracji ustawiono `blast_max_target_seqs: 1`, co pozwala przypisać każdemu markerowi pojedyncze, najbardziej wiarygodne dopasowanie zamiast powielać ten sam rekord w wielu miejscach, przy jednoczesnej świadomości ryzyka w regionach powtarzalnych.
