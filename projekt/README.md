@@ -31,12 +31,10 @@ snakemake --cores 4
 
 ### 4. Schemat potoku
 
-Schemat potoku wygenerowany poleceniem `snakemake -s workflow/Snakefile --rulegraph` znajduje się w pliku `raport/reguly.png`.
+Schemat potoku został wygenerowany poleceniem `snakemake -s workflow/Snakefile --rulegraph` i zapisany w pliku `raport/reguly.png`. Pokazuje on pełny graf zależności reguł od ekstrakcji sond i przygotowania bazy BLAST, przez filtrowanie dopasowań, korektę orientacji nici i wyznaczenie pozycji SNP, aż po generowanie końcowego pliku VCF (`etap7_vcf`), raportów walidacyjnych (`etap8_walidacja`) oraz regułę docelową `all`.
 
 ![Schemat reguł potoku Snakemake](raport/reguly.png)
-
-# 5. 
-# tabela liczb 
+### 5. Tabela liczb
 
 | Etap / metryka | Wartość |
 | :--- | :---: |
