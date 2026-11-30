@@ -1,0 +1,20 @@
+# Dane wejściowe, baza BLAST i wyniki pośrednie/końcowe
+projekt/data/*
+!projekt/data/.gitkeep
+!projekt/data/dart/
+projekt/data/dart/*
+!projekt/data/dart/.gitkeep
+!projekt/data/ref/
+projekt/data/ref/*
+!projekt/data/ref/.gitkeep
+projekt/results/
+.snakemake/
+*.nsq
+*.nin
+*.nhr
+*.ndb
+*.not
+*.ntf
+*.nto
+*.fai
+.DS_Store

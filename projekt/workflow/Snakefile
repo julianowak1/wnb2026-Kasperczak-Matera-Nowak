@@ -4,7 +4,9 @@ OUT = config["output_dir"]
 
 rule all:
     input:
-        f"{OUT}/04_vcf/final.vcf"
+        f"{OUT}/04_vcf/final.vcf",
+        "raport/statystyki.md",
+        "raport/walidacja.md"
 
 # --- Etap 1: ekstrakcja danych z pliku DArT ---
 
@@ -110,3 +112,32 @@ rule etap4:
 		geno_start_col = config["dart_genotype_start_col"]
 	script:
 		"scripts/etap4.py"
+
+
+# --- Etap 7: sortowanie po CHROM i POS oraz zapis pliku VCFv4.2 ---
+
+rule etap7_vcf:
+    input:
+        tsv = f"{OUT}/03_snps/etap4.tsv"
+    output:
+        vcf = f"{OUT}/04_vcf/final.vcf"
+    script:
+        "scripts/etap7_vcf.py"
+
+# --- Etap 8: walidacja pliku VCF i raport statystyczny ---
+
+rule etap8_walidacja:
+    input:
+        probes = f"{OUT}/01_extract/probes.fa",
+        blast_raw = f"{OUT}/02_blast/blast_raw.tsv",
+        etap3 = f"{OUT}/03_snps/etap3.tsv",
+        etap4 = f"{OUT}/03_snps/etap4.tsv",
+        vcf = f"{OUT}/04_vcf/final.vcf",
+        genome = config["genome_fasta"]
+    output:
+        stats = "raport/statystyki.md",
+        val = "raport/walidacja.md"
+    conda:
+        "envs/vcf.yaml"
+    script:
+        "scripts/etap8_walidacja.py"
