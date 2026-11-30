@@ -29,13 +29,11 @@ snakemake -n
 snakemake --cores 4
 ```
 
-### 4. Schemat potoku
-
+## 4. Schemat potoku
 Schemat potoku został wygenerowany poleceniem `snakemake -s workflow/Snakefile --rulegraph` i zapisany w pliku `raport/reguly.png`. Pokazuje on pełny graf zależności reguł od ekstrakcji sond i przygotowania bazy BLAST, przez filtrowanie dopasowań, korektę orientacji nici i wyznaczenie pozycji SNP, aż po generowanie końcowego pliku VCF (`etap7_vcf`), raportów walidacyjnych (`etap8_walidacja`) oraz regułę docelową `all`.
 
 ![Schemat reguł potoku Snakemake](raport/reguly.png)
-### 5. Tabela liczb
-
+## 5. Tabela liczb
 | Etap / metryka | Wartość |
 | :--- | :---: |
 | Surowe trafienia `blastn` (`blast_raw.tsv`) | 2306 linii |
@@ -47,17 +45,12 @@ Schemat potoku został wygenerowany poleceniem `snakemake -s workflow/Snakefile 
 
 # 6. Wyniki walidacji 
 # Kontrole podstawowe
-* Liczba wierszy nagłówkowych: 4
-* Liczba wariantów: 1543
-* Unikalna liczba kolumn: 103
-* Liczba powtórzonych markerów (ID): 0
 
-# Kontrola narzędziem `bcftools`
-* `bcftools view final.vcf > /dev/null`: plik poprawny formalnie
-* `number of samples`: 94
-* `number of records / number of SNPs`: 1543
-* `no-ALTs / MNPs / indels / others / multiallelic sites`: 0
-* `Ts/Tv`: 1.70
+Liczba wierszy nagłówkowych: 4; liczba wariantów: 1543; unikalna liczba kolumn: 103; liczba powtórzonych markerów (ID): 0.
+
+### Kontrola narzędziem `bcftools`
+
+`bcftools view final.vcf > /dev/null`: plik poprawny formalnie; number of samples: 94; number of records / number of SNPs: 1543; no-ALTs / MNPs / indels / others / multiallelic sites: 0; Ts/Tv: 1.70.
 
 # Kontrola spójności z genomem
 * `genom = DArT REF`: 367
@@ -68,7 +61,11 @@ Schemat potoku został wygenerowany poleceniem `snakemake -s workflow/Snakefile 
 Wniosek: Udział poza {REF, ALT} wynosi 54.3% (838 wierszy), co według kryteriów kontroli sugeruje możliwy błąd pozycji lub korekty nici minus / różnice w danych i wymaga weryfikacji.
 
 
-# 7. Opis rozszerzenie - do uzupełbnienia
+## 7. Opis rozszerzenia
+
+Zaimplementowano regułę `etap8_walidacja` (`workflow/scripts/etap8_walidacja.py`), która generuje `raport/statystyki.md` (liczby na etapach potoku oraz rozkład wariantów SNP na kontigach/chromosomach) oraz `raport/walidacja.md` (walidacja VCFv4.2, `bcftools view`, `Ts/Tv` = `1.70` oraz kontrola spójności z genomem referencyjnym przez `samtools faidx`).
+
+Rozszerzenie pozwala szybko ocenić kompletność przejścia markerów przez kolejne etapy, zobaczyć rozkład wariantów na kontigach/chromosomach oraz wykryć rozbieżności względem genomu referencyjnego — w tym przypadku w zbiorze `{REF, ALT}` zgodność wyniosła `703 / 1543`, czyli `45.6%` (`365` zgodnych z `REF`, `338` z `ALT`, a `840` poza `{REF, ALT}`), co wskazuje obszary wymagające dalszej weryfikacji.
 
 # 8. Decyzje analityczne
 
