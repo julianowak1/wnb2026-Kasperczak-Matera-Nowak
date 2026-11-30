@@ -79,3 +79,15 @@ Sekwencje referencyjne i współrzędne: Mapowanie sond wykonywane jest na `data
 # 9. Podział pracy
 Julia Nowak - etapy 3-6 
 Daria Kasperczak-Matera - etapy 7-8 + rozszerzenie
+
+## 4. Schemat potoku
+Schemat potoku wygenerowany poleceniem `snakemake -s workflow/Snakefile --rulegraph` znajduje się w pliku `raport/reguly.png`.
+
+![Schemat reguł potoku Snakemake](raport/reguly.png)
+
+## 5. Tabela liczb na każdym etapie (uzupełnienie wyniku końcowego)
+* Wynik końcowy (`results/04_vcf/final.vcf`): 1543 warianty SNP
+
+## 7. Opis rozszerzenia
+Zaimplementowano regułę `etap8_walidacja` (`workflow/scripts/etap8_walidacja.py`), która generuje `raport/statystyki.md` (liczby na etapach potoku oraz rozkład wariantów SNP na kontigach/chromosomach) i `raport/walidacja.md` (walidacja VCFv4.2, `bcftools view`, `Ts/Tv` = `1.70` oraz kontrola spójności z genomem referencyjnym przez `samtools faidx`).
+Pozwala to ocenić kompletność przejścia markerów, rozkład wariantów oraz rozbieżności względem genomu referencyjnego (w zbiorze `{REF, ALT}` zgodność wyniosła `703 / 1543`, czyli `45.6%`: `365` zgodnych z `REF`, `338` z `ALT`, a `840` poza `{REF, ALT}`).
